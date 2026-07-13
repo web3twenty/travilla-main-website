@@ -33,7 +33,9 @@ import {
   Share2,
   Copy,
   Check,
-  Filter
+  Filter,
+  LayoutDashboard,
+  Building2
 } from 'lucide-react';
 import { Booking, TourBooking, User as UserType } from '../types';
 import ReviewSection from './ReviewSection';
@@ -45,6 +47,7 @@ interface UserProfileDashboardProps {
   onCancelBooking: (bookingId: string) => void;
   tourBookings: TourBooking[];
   onCancelTourBooking: (bookingId: string) => void;
+  initialTab?: TabType;
 }
 
 type TabType = 'profile' | 'bookings' | 'payments' | 'rewards' | 'referral';
@@ -56,9 +59,10 @@ export default function UserProfileDashboard({
   bookings,
   onCancelBooking,
   tourBookings = [],
-  onCancelTourBooking
+  onCancelTourBooking,
+  initialTab = 'bookings'
 }: UserProfileDashboardProps) {
-  const [activeTab, setActiveTab] = useState<TabType>('profile');
+  const [activeTab, setActiveTab] = useState<TabType>(initialTab);
   const [bookingSubTab, setBookingSubTab] = useState<BookingSubTab>('hotels');
   const [statusFilter, setStatusFilter] = useState<'all' | 'upcoming' | 'completed' | 'cancelled'>('all');
   
@@ -363,7 +367,7 @@ export default function UserProfileDashboard({
             <span className="block text-[10px] font-black text-slate-400 uppercase tracking-widest px-3 mb-2">
               Dashboard Menu
             </span>
-            
+
             <button
               id="dashboard-tab-profile"
               onClick={() => setActiveTab('profile')}

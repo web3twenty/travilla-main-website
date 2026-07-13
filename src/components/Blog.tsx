@@ -50,8 +50,8 @@ export function BlogSection({ onNavigate }: BlogSectionProps) {
   };
 
   return (
-    <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
-      <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+    <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8">
+      <div className="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-4">
         <div className="text-center md:text-left">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 px-3 py-1 text-xs font-bold tracking-wider text-emerald-600 uppercase mb-3">
             <BookOpen className="h-3.5 w-3.5" />

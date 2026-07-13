@@ -387,8 +387,8 @@ export const LandingPage: React.FC = () => {
       )}
 
       {/* Top Ranked Partners Showcase Carousel Section */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
-        <div className="text-center mb-8">
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8">
+        <div className="text-center mb-6">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/10 px-3 py-1 text-[11px] font-black uppercase tracking-wider text-amber-600 border border-amber-500/20 mb-2">
             <Star className="h-3 w-3 fill-amber-500 text-amber-500" />
             <span>শীর্ষ র‍্যাংকড পার্টনারস</span>

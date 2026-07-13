@@ -172,12 +172,12 @@ export default function Navbar({ currentUser, onOpenAuth, onLogout, onNavigate, 
                 id="nav-my-bookings"
                 onClick={() => onNavigate('bookings')}
                 className={`relative py-1.5 text-xs font-black uppercase tracking-wider transition-all duration-200 cursor-pointer ${
-                  activePage === 'bookings' 
+                  activePage === 'bookings'
                     ? 'text-emerald-600 font-extrabold' 
                     : 'text-slate-500 hover:text-slate-800'
                 }`}
               >
-                <span>My Account</span>
+                <span>আমার বুকিং</span>
                 {activePage === 'bookings' && (
                   <motion.span 
                     layoutId="activeNavLine" 
@@ -197,7 +197,7 @@ export default function Navbar({ currentUser, onOpenAuth, onLogout, onNavigate, 
                   id="nav-profile-details"
                   onClick={() => onNavigate('bookings')}
                   className="flex items-center gap-3 hover:opacity-85 text-right transition-all cursor-pointer"
-                  title="View Profile Dashboard"
+                  title="View Bookings"
                 >
                   <div className="flex flex-col items-end">
                     <span className="text-xs font-semibold text-slate-700 flex items-center gap-1">
@@ -319,7 +319,7 @@ export default function Navbar({ currentUser, onOpenAuth, onLogout, onNavigate, 
                 activePage === 'bookings' ? 'bg-emerald-50 text-emerald-600' : 'text-slate-600 hover:bg-slate-50'
               }`}
             >
-              My Account
+              আমার বুকিং (Bookings)
             </button>
           )}
 

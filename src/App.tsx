@@ -105,6 +105,7 @@ function AppContent() {
           onCancelBooking={handleCancelBooking}
           tourBookings={tourBookings}
           onCancelTourBooking={handleCancelTourBooking}
+          initialTab="bookings"
         />
       ) : activePage === 'blog' || activePage.startsWith('blog-post-') ? (
         <BlogPage
