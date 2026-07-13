@@ -22,6 +22,12 @@ export const LandingPage: React.FC = () => {
     setActivePage
   } = useApp();
 
+  const [hotelCarouselIndex, setHotelCarouselIndex] = React.useState(0);
+  const [operatorCarouselIndex, setOperatorCarouselIndex] = React.useState(0);
+
+  const topHotels = [...hotels.filter(h => h.isApproved)].sort((a, b) => (b.rating * b.reviewCount) - (a.rating * a.reviewCount));
+  const topOperators = [...tourOperators.filter(o => o.isApproved)].sort((a, b) => (b.rating * b.reviewCount) - (a.rating * a.reviewCount));
+
   // Helper functions
   const calculateDiscountPercent = (original: number, discounted: number) => {
     return Math.round(((original - discounted) / original) * 100);
@@ -379,6 +385,240 @@ export const LandingPage: React.FC = () => {
           </div>
         </section>
       )}
+
+      {/* Top Ranked Partners Showcase Carousel Section */}
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
+        <div className="text-center mb-8">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/10 px-3 py-1 text-[11px] font-black uppercase tracking-wider text-amber-600 border border-amber-500/20 mb-2">
+            <Star className="h-3 w-3 fill-amber-500 text-amber-500" />
+            <span>শীর্ষ র‍্যাংকড পার্টনারস</span>
+          </span>
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+            বুকিং, রিভিউ ও রেটিংসের ভিত্তিতে সেরা হোটেল ও ট্যুর অপারেটর
+          </h2>
+          <p className="mt-1.5 text-xs sm:text-sm text-slate-500 max-w-2xl mx-auto">
+            ভিজিটরদের সর্বোচ্চ সন্তুষ্টি, রিয়েল বুকিং সংখ্যা এবং ৫-স্টার রিভিউ রেটিংসের ওপর ভিত্তি করে নির্বাচিত ট্রাভিলার শীর্ষস্থানীয় পার্টনারগণ।
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          {/* Left Side: Top Hotels Carousel */}
+          <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-32 h-32 bg-emerald-500/5 rounded-bl-full pointer-events-none" />
+            
+            <div>
+              <div className="flex items-center justify-between mb-5">
+                <div className="flex items-center gap-2.5">
+                  <div className="h-10 w-10 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-600">
+                    <Building2 className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <h3 className="text-base font-black text-slate-900">সেরা হোটেল ও রিসোর্টসমূহ</h3>
+                    <p className="text-[11px] text-slate-500">সর্বোচ্চ বুকিং ও ভেরিফাইড রিভিউপ্রাপ্ত</p>
+                  </div>
+                </div>
+
+                {/* Carousel Controls */}
+                <div className="flex items-center gap-1.5">
+                  <button
+                    onClick={() => setHotelCarouselIndex((prev) => (prev === 0 ? Math.max(0, topHotels.length - 1) : prev - 1))}
+                    className="h-8 w-8 rounded-full border border-slate-200 flex items-center justify-center text-slate-600 hover:bg-slate-100 cursor-pointer"
+                    aria-label="Previous Hotel"
+                  >
+                    ‹
+                  </button>
+                  <span className="text-xs font-bold text-slate-500 px-1">
+                    {hotelCarouselIndex + 1}/{Math.max(1, topHotels.length)}
+                  </span>
+                  <button
+                    onClick={() => setHotelCarouselIndex((prev) => (prev >= topHotels.length - 1 ? 0 : prev + 1))}
+                    className="h-8 w-8 rounded-full border border-slate-200 flex items-center justify-center text-slate-600 hover:bg-slate-100 cursor-pointer"
+                    aria-label="Next Hotel"
+                  >
+                    ›
+                  </button>
+                </div>
+              </div>
+
+              {topHotels.length > 0 ? (() => {
+                const hotel = topHotels[hotelCarouselIndex % topHotels.length];
+                return (
+                  <div className="space-y-4">
+                    <div 
+                      onClick={() => setSelectedHotelId(hotel.id)}
+                      className="relative h-56 rounded-2xl overflow-hidden group shadow-inner cursor-pointer"
+                    >
+                      <img 
+                        src={hotel.images[0]} 
+                        alt={hotel.name}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        referrerPolicy="no-referrer"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent" />
+                      
+                      <div className="absolute top-3 left-3 bg-emerald-600 text-white text-[10px] font-black px-2.5 py-1 rounded-full shadow-md flex items-center gap-1">
+                        <Star className="h-3 w-3 fill-white" />
+                        <span>Rank #{hotelCarouselIndex + 1} Best Rated</span>
+                      </div>
+
+                      <div className="absolute bottom-3 left-3 right-3 text-white">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-300 bg-black/40 px-2 py-0.5 rounded backdrop-blur-sm">
+                          {hotel.propertyType}
+                        </span>
+                        <h4 className="text-lg font-black mt-1 leading-snug drop-shadow hover:underline">{hotel.name}</h4>
+                        <p className="text-xs text-slate-200 flex items-center gap-1 mt-0.5 truncate">
+                          <MapPin className="h-3 w-3 text-emerald-400 shrink-0" />
+                          <span>{hotel.address}</span>
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between pt-1">
+                      <div className="flex items-center gap-3">
+                        <div className="flex items-center gap-1 text-amber-500 font-extrabold text-xs">
+                          <Star className="h-4 w-4 fill-amber-500" />
+                          <span>{hotel.rating.toFixed(1)}</span>
+                          <span className="text-slate-400 font-normal">({hotel.reviewCount} reviews)</span>
+                        </div>
+                      </div>
+                      <div className="text-right">
+                        <span className="text-[10px] text-slate-400 block">প্রতি রাত শুরু</span>
+                        <span className="text-sm font-black text-slate-900 font-mono">৳{hotel.pricePerNight.toLocaleString()}</span>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })() : (
+                <p className="text-xs text-slate-400 text-center py-10">কোনো হোটেল পাওয়া যায়নি।</p>
+              )}
+            </div>
+
+            <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+              <span className="text-xs text-slate-500">অনুমোদিত ও ভেরিফাইড প্রপার্টি</span>
+              {topHotels.length > 0 && (
+                <button
+                  onClick={() => setSelectedHotelId(topHotels[hotelCarouselIndex % topHotels.length].id)}
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600 hover:text-emerald-700 cursor-pointer"
+                >
+                  <span>হোটেল ডিটেইলস দেখুন</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </button>
+              )}
+            </div>
+          </div>
+
+          {/* Right Side: Top Tour Operators Carousel */}
+          <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-32 h-32 bg-teal-500/5 rounded-bl-full pointer-events-none" />
+
+            <div>
+              <div className="flex items-center justify-between mb-5">
+                <div className="flex items-center gap-2.5">
+                  <div className="h-10 w-10 rounded-xl bg-teal-500/10 flex items-center justify-center text-teal-600">
+                    <Compass className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <h3 className="text-base font-black text-slate-900">সেরা ট্যুর অপারেটর কোম্পানি</h3>
+                    <p className="text-[11px] text-slate-500">সেরা গাইড ও এক্সপেডিশন সার্ভিস</p>
+                  </div>
+                </div>
+
+                {/* Carousel Controls */}
+                <div className="flex items-center gap-1.5">
+                  <button
+                    onClick={() => setOperatorCarouselIndex((prev) => (prev === 0 ? Math.max(0, topOperators.length - 1) : prev - 1))}
+                    className="h-8 w-8 rounded-full border border-slate-200 flex items-center justify-center text-slate-600 hover:bg-slate-100 cursor-pointer"
+                    aria-label="Previous Operator"
+                  >
+                    ‹
+                  </button>
+                  <span className="text-xs font-bold text-slate-500 px-1">
+                    {operatorCarouselIndex + 1}/{Math.max(1, topOperators.length)}
+                  </span>
+                  <button
+                    onClick={() => setOperatorCarouselIndex((prev) => (prev >= topOperators.length - 1 ? 0 : prev + 1))}
+                    className="h-8 w-8 rounded-full border border-slate-200 flex items-center justify-center text-slate-600 hover:bg-slate-100 cursor-pointer"
+                    aria-label="Next Operator"
+                  >
+                    ›
+                  </button>
+                </div>
+              </div>
+
+              {topOperators.length > 0 ? (() => {
+                const op = topOperators[operatorCarouselIndex % topOperators.length];
+                return (
+                  <div className="space-y-4">
+                    <div 
+                      onClick={() => {
+                        setSelectedTourOperatorId(op.id);
+                        setActivePage('tours');
+                      }}
+                      className="relative h-56 rounded-2xl overflow-hidden group shadow-inner cursor-pointer"
+                    >
+                      <img 
+                        src={op.logo} 
+                        alt={op.companyName}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        referrerPolicy="no-referrer"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent" />
+                      
+                      <div className="absolute top-3 left-3 bg-teal-600 text-white text-[10px] font-black px-2.5 py-1 rounded-full shadow-md flex items-center gap-1">
+                        <Star className="h-3 w-3 fill-white" />
+                        <span>Rank #{operatorCarouselIndex + 1} Top Agency</span>
+                      </div>
+
+                      <div className="absolute bottom-3 left-3 right-3 text-white">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-teal-300 bg-black/40 px-2 py-0.5 rounded backdrop-blur-sm">
+                          {op.tagline || 'Licensed Tour Operator'}
+                        </span>
+                        <h4 className="text-lg font-black mt-1 leading-snug drop-shadow hover:underline">{op.companyName}</h4>
+                        <p className="text-xs text-slate-200 flex items-center gap-1 mt-0.5 truncate">
+                          <MapPin className="h-3 w-3 text-teal-400 shrink-0" />
+                          <span>{op.address}</span>
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between pt-1">
+                      <div className="flex items-center gap-3">
+                        <div className="flex items-center gap-1 text-amber-500 font-extrabold text-xs">
+                          <Star className="h-4 w-4 fill-amber-500" />
+                          <span>{op.rating.toFixed(1)}</span>
+                          <span className="text-slate-400 font-normal">({op.reviewCount} reviews)</span>
+                        </div>
+                      </div>
+                      <div className="text-right">
+                        <span className="text-[10px] text-slate-400 block">প্যাকেজ সংখ্যা</span>
+                        <span className="text-sm font-black text-slate-900 font-mono">{op.packages?.length || 0} টি ট্যুর</span>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })() : (
+                <p className="text-xs text-slate-400 text-center py-10">কোনো ট্যুর অপারেটর পাওয়া যায়নি।</p>
+              )}
+            </div>
+
+            <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+              <span className="text-xs text-slate-500">ভেরিফাইড ট্যুর পার্টনার লাইসেন্স</span>
+              {topOperators.length > 0 && (
+                <button
+                  onClick={() => {
+                    setSelectedTourOperatorId(topOperators[operatorCarouselIndex % topOperators.length].id);
+                    setActivePage('tours');
+                  }}
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-teal-600 hover:text-teal-700 cursor-pointer"
+                >
+                  <span>ট্যুর প্যাকেজ দেখুন</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* Premium Blog & Articles Section */}
       <BlogSection onNavigate={handleNavigate} />

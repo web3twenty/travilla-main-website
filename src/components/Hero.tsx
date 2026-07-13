@@ -177,34 +177,34 @@ export default function Hero({ onSearch, onTourSearch, activeCount, onNavigate }
                 {activeTab === 'hotel' && (
                   <>
                     {/* Booking Dates Split Section - responsive twin columns on mobile, fits beautifully on desktop */}
-                    <div className="grid grid-cols-2 gap-3 w-full md:w-auto md:flex md:flex-1 md:gap-3">
+                    <div className="grid grid-cols-2 gap-2 sm:gap-3 w-full md:w-auto md:flex md:flex-1 md:gap-3">
                       {/* Check-In Block */}
-                      <div className="border border-slate-200/80 rounded-2xl px-4 py-2.5 flex flex-col justify-center bg-white/95 focus-within:bg-white focus-within:border-emerald-500 focus-within:ring-2 focus-within:ring-emerald-500/10 transition-all duration-200">
-                        <span className="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider mb-0.5">Check-In</span>
-                        <div className="flex items-center gap-2 mt-0.5">
-                          <Calendar className="h-4 w-4 text-emerald-500 shrink-0" />
+                      <div className="border border-slate-200/80 rounded-2xl px-2.5 sm:px-4 py-2.5 flex flex-col justify-center bg-white/95 focus-within:bg-white focus-within:border-emerald-500 focus-within:ring-2 focus-within:ring-emerald-500/10 transition-all duration-200 overflow-hidden">
+                        <span className="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider mb-0.5 truncate">Check-In</span>
+                        <div className="flex items-center gap-1.5 sm:gap-2 mt-0.5 overflow-hidden">
+                          <Calendar className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-emerald-500 shrink-0" />
                           <input
                             id="search-check-in"
                             type="date"
                             value={checkIn}
                             onChange={(e) => setCheckIn(e.target.value)}
-                            className="bg-transparent text-xs font-bold text-slate-700 focus:outline-none w-full cursor-pointer py-0.5"
+                            className="bg-transparent text-[11px] sm:text-xs font-bold text-slate-700 focus:outline-none w-full min-w-0 cursor-pointer py-0.5"
                             required
                           />
                         </div>
                       </div>
 
                       {/* Check-Out Block */}
-                      <div className="border border-slate-200/80 rounded-2xl px-4 py-2.5 flex flex-col justify-center bg-white/95 focus-within:bg-white focus-within:border-emerald-500 focus-within:ring-2 focus-within:ring-emerald-500/10 transition-all duration-200">
-                        <span className="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider mb-0.5">Check-Out</span>
-                        <div className="flex items-center gap-2 mt-0.5">
-                          <Calendar className="h-4 w-4 text-emerald-500 shrink-0" />
+                      <div className="border border-slate-200/80 rounded-2xl px-2.5 sm:px-4 py-2.5 flex flex-col justify-center bg-white/95 focus-within:bg-white focus-within:border-emerald-500 focus-within:ring-2 focus-within:ring-emerald-500/10 transition-all duration-200 overflow-hidden">
+                        <span className="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider mb-0.5 truncate">Check-Out</span>
+                        <div className="flex items-center gap-1.5 sm:gap-2 mt-0.5 overflow-hidden">
+                          <Calendar className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-emerald-500 shrink-0" />
                           <input
                             id="search-check-out"
                             type="date"
                             value={checkOut}
                             onChange={(e) => setCheckOut(e.target.value)}
-                            className="bg-transparent text-xs font-bold text-slate-700 focus:outline-none w-full cursor-pointer py-0.5"
+                            className="bg-transparent text-[11px] sm:text-xs font-bold text-slate-700 focus:outline-none w-full min-w-0 cursor-pointer py-0.5"
                             required
                           />
                         </div>
