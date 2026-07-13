@@ -1,0 +1,8 @@
+{
+  "name": "Remix: Travila",
+  "description": "একটি মডার্ন ও প্রিমিয়াম ট্রাভেল এবং হোটেল বুকিং প্ল্যাটফর্ম (Travila - Premium Travel \u0026 Hotel Booking Platform)",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
