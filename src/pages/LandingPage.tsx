@@ -1,5 +1,5 @@
 import React from 'react';
-import { Flame, Compass, ArrowRight, Star, MapPin, ShieldCheck, Zap, Sparkles, Building2, CheckCircle2 } from 'lucide-react';
+import { Flame, Compass, ArrowRight, Star, MapPin, ShieldCheck, Zap, Sparkles, Building2, CheckCircle2, ChevronDown } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { PROPERTY_TYPES } from '../data/mockData';
 import Hero from '../components/Hero';
@@ -24,9 +24,22 @@ export const LandingPage: React.FC = () => {
 
   const [hotelCarouselIndex, setHotelCarouselIndex] = React.useState(0);
   const [operatorCarouselIndex, setOperatorCarouselIndex] = React.useState(0);
+  const [openFaqIndex, setOpenFaqIndex] = React.useState<number | null>(0);
 
   const topHotels = [...hotels.filter(h => h.isApproved)].sort((a, b) => (b.rating * b.reviewCount) - (a.rating * a.reviewCount));
   const topOperators = [...tourOperators.filter(o => o.isApproved)].sort((a, b) => (b.rating * b.reviewCount) - (a.rating * a.reviewCount));
+
+  React.useEffect(() => {
+    const interval = setInterval(() => {
+      if (topHotels.length > 0) {
+        setHotelCarouselIndex((prev) => (prev + 1) % topHotels.length);
+      }
+      if (topOperators.length > 0) {
+        setOperatorCarouselIndex((prev) => (prev + 1) % topOperators.length);
+      }
+    }, 2000);
+    return () => clearInterval(interval);
+  }, [topHotels.length, topOperators.length]);
 
   // Helper functions
   const calculateDiscountPercent = (original: number, discounted: number) => {
@@ -623,60 +636,8 @@ export const LandingPage: React.FC = () => {
       {/* Premium Blog & Articles Section */}
       <BlogSection onNavigate={handleNavigate} />
 
-      {/* Value Proposition Grid (Compact & Sleek) */}
-      <section className="bg-slate-900 py-8 text-white relative overflow-hidden">
-        <div className="absolute inset-0 bg-radial-gradient from-slate-800 to-transparent opacity-40" />
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="text-center mb-6">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-3 py-1 text-[11px] font-black uppercase tracking-wider text-emerald-400 border border-emerald-500/20 mb-1.5">
-              <Sparkles className="h-3 w-3" />
-              <span>বিশ্বাসযোগ্য ও নিরাপদ</span>
-            </span>
-            <h2 className="text-xl font-extrabold sm:text-2xl text-white">Why Book with Travila?</h2>
-          </div>
-
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-            <div className="rounded-xl bg-white/5 p-4 border border-white/10 hover:border-emerald-500/50 transition-all flex items-start gap-3.5">
-              <div className="h-9 w-9 shrink-0 flex items-center justify-center rounded-lg bg-emerald-500/20 text-emerald-400">
-                <Zap className="h-4 w-4" />
-              </div>
-              <div>
-                <h3 className="text-xs font-bold mb-1 text-white">রিয়েল-টাইম রুম ও ডিল</h3>
-                <p className="text-[11px] text-slate-300 leading-relaxed">
-                  সকল অনুমোদিত প্রপার্টির রুম এবং ডিসকাউন্ট ইনস্ট্যান্ট সিঙ্ক হয়, কোনো ডাবল-বুকিংয়ের ঝুঁকি নেই।
-                </p>
-              </div>
-            </div>
-
-            <div className="rounded-xl bg-white/5 p-4 border border-white/10 hover:border-emerald-500/50 transition-all flex items-start gap-3.5">
-              <div className="h-9 w-9 shrink-0 flex items-center justify-center rounded-lg bg-emerald-500/20 text-emerald-400">
-                <ShieldCheck className="h-4 w-4" />
-              </div>
-              <div>
-                <h3 className="text-xs font-bold mb-1 text-white">১০০% ম্যানুয়াল ভেরিফিকেশন</h3>
-                <p className="text-[11px] text-slate-300 leading-relaxed">
-                  প্রতিটি রিসোর্ট ও হোটেল লাইসেন্স, লোকেশন এবং রিয়েল ছবি যাচাই করার পরই প্ল্যাটফর্মে যুক্ত করা হয়।
-                </p>
-              </div>
-            </div>
-
-            <div className="rounded-xl bg-white/5 p-4 border border-white/10 hover:border-emerald-500/50 transition-all flex items-start gap-3.5">
-              <div className="h-9 w-9 shrink-0 flex items-center justify-center rounded-lg bg-emerald-500/20 text-emerald-400">
-                <Building2 className="h-4 w-4" />
-              </div>
-              <div>
-                <h3 className="text-xs font-bold mb-1 text-white">সরাসরি বুকিং ও ডিসকাউন্ট</h3>
-                <p className="text-[11px] text-slate-300 leading-relaxed">
-                  মাঝখানে কোনো দালাল বা কমিশন ছাড়া সরাসরি হোটেল ও ট্যুর অপারেটরের সাথে সেরা দামে বুক করুন।
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Partnership Call to Action (Stunning & Engaging) */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-3">
+      {/* Partnership Call to Action (Simplified & English) */}
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-4">
         <div className="rounded-3xl bg-gradient-to-r from-slate-900 via-teal-950 to-emerald-950 p-6 sm:p-10 text-white shadow-xl relative overflow-hidden border border-emerald-500/20">
           <div className="absolute right-0 top-0 -mt-12 -mr-12 h-64 w-64 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none" />
           <div className="absolute left-0 bottom-0 -mb-12 -ml-12 h-64 w-64 rounded-full bg-teal-500/10 blur-3xl pointer-events-none" />
@@ -685,31 +646,31 @@ export const LandingPage: React.FC = () => {
             <div className="lg:col-span-7 space-y-3">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 px-3 py-1 text-xs font-black uppercase tracking-wider text-emerald-400 border border-emerald-500/30">
                 <Sparkles className="h-3.5 w-3.5" />
-                <span>পার্টনার হোন</span>
+                <span>Partner With Us</span>
               </span>
               <h2 className="text-xl sm:text-2xl font-black tracking-tight text-white">
-                আপনার হোটেল, রিসোর্ট বা ট্যুর ব্যবসা বাড়িয়ে নিন ট্রাভিলার সাথে
+                Grow Your Hotel, Resort or Tour Business with Travila
               </h2>
               <p className="text-xs text-slate-300 leading-relaxed font-sans max-w-xl">
-                হাজার হাজার ভ্রমণপিপাসু পর্যটকের কাছে আপনার প্রপার্টি পৌঁছে দিন। আমাদের ডেডিকেটেড ড্যাশবোর্ডের মাধ্যমে রুম ম্যানেজমেন্ট, ইনস্ট্যান্ট বুকিং এবং পেমেন্ট রিসিভ করুন সম্পূর্ণ ঝামেলামুক্তভাবে।
+                Reach thousands of enthusiastic travelers, manage bookings seamlessly, and expand your hospitality brand with zero friction.
               </p>
               
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
                 <div className="flex items-center gap-2 text-xs text-slate-200">
                   <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
-                  <span>০% লুকানো কমিশন চার্জ</span>
+                  <span>0% Hidden Commission Fees</span>
                 </div>
                 <div className="flex items-center gap-2 text-xs text-slate-200">
                   <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
-                  <span>রিয়েল-টাইম গেস্ট ড্যাশবোর্ড</span>
+                  <span>Real-time Guest Dashboard</span>
                 </div>
                 <div className="flex items-center gap-2 text-xs text-slate-200">
                   <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
-                  <span>ইনস্ট্যান্ট প্রপার্টি ভেরিফিকেশন</span>
+                  <span>Instant Property Verification</span>
                 </div>
                 <div className="flex items-center gap-2 text-xs text-slate-200">
                   <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
-                  <span>২৪/৭ পার্টনার সাপোর্ট টিম</span>
+                  <span>24/7 Dedicated Partner Support</span>
                 </div>
               </div>
             </div>
@@ -725,8 +686,8 @@ export const LandingPage: React.FC = () => {
                     <Building2 className="h-4 w-4 text-white" />
                   </div>
                   <div className="text-left">
-                    <div className="text-[10px] text-emerald-200 font-semibold uppercase tracking-wider">হোটেল বা রিসোর্ট মালিক?</div>
-                    <div className="text-xs sm:text-sm font-bold">লিস্ট হোটেল / রিসোর্ট</div>
+                    <div className="text-[10px] text-emerald-200 font-semibold uppercase tracking-wider">Hotel or Resort Owner?</div>
+                    <div className="text-xs sm:text-sm font-bold">List Hotel / Resort</div>
                   </div>
                 </div>
                 <ArrowRight className="h-4 w-4 text-emerald-200 group-hover:translate-x-1 transition-transform" />
@@ -742,14 +703,94 @@ export const LandingPage: React.FC = () => {
                     <Compass className="h-4 w-4 text-teal-400" />
                   </div>
                   <div className="text-left">
-                    <div className="text-[10px] text-teal-300 font-semibold uppercase tracking-wider">ট্যুর অর্গানাইজার?</div>
-                    <div className="text-xs sm:text-sm font-bold">ট্যুর লাইসেন্স রেজিস্ট্রেশন</div>
+                    <div className="text-[10px] text-teal-300 font-semibold uppercase tracking-wider">Tour Organizer?</div>
+                    <div className="text-xs sm:text-sm font-bold">Register Tour Agency</div>
                   </div>
                 </div>
                 <ArrowRight className="h-4 w-4 text-slate-400 group-hover:translate-x-1 transition-transform" />
               </button>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Interactive FAQ Section (Dual Column & English) */}
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
+        <div className="text-center max-w-2xl mx-auto mb-10">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-[11px] font-black uppercase tracking-wider text-emerald-600 border border-emerald-100 mb-2">
+            <Sparkles className="h-3 w-3" />
+            <span>Help & Support</span>
+          </span>
+          <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">Frequently Asked Questions</h2>
+          <p className="text-xs sm:text-sm text-slate-500 mt-2">
+            Everything you need to know about booking hotels, planning tours, and partnering with Travila.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {[
+            {
+              q: "How do I book a hotel or tour package?",
+              a: "Simply explore our verified hotels or tour packages, select your dates and room preferences, and click 'Book Now' to secure your instant reservation."
+            },
+            {
+              q: "Are online payments secure on Travila?",
+              a: "Yes, all transactions are processed through encrypted, industry-standard secure payment gateways ensuring complete safety for your financial data."
+            },
+            {
+              q: "Can I modify or cancel my active bookings?",
+              a: "You can easily view, manage, or cancel your bookings anytime directly from your user profile dashboard under the 'Bookings' section."
+            },
+            {
+              q: "How do I register as a hotel or tour partner?",
+              a: "Click on the 'List Hotel / Resort' or 'Register Tour Agency' buttons above, fill in your business credentials, and our verification team will review and approve your listing."
+            },
+            {
+              q: "Are there any hidden booking fees or charges?",
+              a: "No. Travila maintains 100% transparency with zero hidden fees or surprise taxes at checkout. What you see is exactly what you pay."
+            },
+            {
+              q: "How do reward points and member tiers work?",
+              a: "Every completed stay or tour awards you loyalty points (PTS). Accumulate points to unlock higher member tiers (Bronze, Silver, Gold, Platinum) with exclusive discounts."
+            }
+          ].map((faq, index) => {
+            const isOpen = openFaqIndex === index;
+            return (
+              <div
+                key={index}
+                className={`border rounded-2xl transition-all duration-200 overflow-hidden flex flex-col justify-between ${
+                  isOpen
+                    ? 'border-emerald-500 bg-emerald-50/20 shadow-md shadow-emerald-500/5'
+                    : 'border-slate-200 bg-white hover:border-slate-300'
+                }`}
+              >
+                <button
+                  onClick={() => setOpenFaqIndex(isOpen ? null : index)}
+                  className="w-full text-left p-5 flex items-center justify-between gap-4 cursor-pointer"
+                >
+                  <div className="flex items-center gap-3">
+                    <span className={`h-7 w-7 rounded-xl flex items-center justify-center text-xs font-black shrink-0 transition-colors ${
+                      isOpen ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-600'
+                    }`}>
+                      {index + 1}
+                    </span>
+                    <span className="text-xs sm:text-sm font-black text-slate-900">{faq.q}</span>
+                  </div>
+                  <div className={`h-7 w-7 rounded-full flex items-center justify-center shrink-0 transition-transform duration-300 ${
+                    isOpen ? 'rotate-180 bg-emerald-100 text-emerald-700' : 'bg-slate-50 text-slate-400'
+                  }`}>
+                    <ChevronDown className="h-4 w-4" />
+                  </div>
+                </button>
+
+                {isOpen && (
+                  <div className="px-5 pb-5 pt-1 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100/80">
+                    {faq.a}
+                  </div>
+                )}
+              </div>
+            );
+          })}
         </div>
       </section>
     </div>

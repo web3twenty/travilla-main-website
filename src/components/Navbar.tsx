@@ -148,25 +148,6 @@ export default function Navbar({ currentUser, onOpenAuth, onLogout, onNavigate, 
               )}
             </button>
 
-            <button
-              id="nav-register"
-              onClick={() => onNavigate('register')}
-              className={`relative py-1.5 text-xs font-black uppercase tracking-wider transition-all duration-200 cursor-pointer ${
-                activePage === 'register' 
-                  ? 'text-emerald-600 font-extrabold' 
-                  : 'text-slate-500 hover:text-slate-800'
-              }`}
-            >
-              <span>Become a Partner</span>
-              {activePage === 'register' && (
-                <motion.span 
-                  layoutId="activeNavLine" 
-                  className="absolute bottom-0 left-0 right-0 h-[2px] bg-emerald-600 rounded-full" 
-                  transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                />
-              )}
-            </button>
-
             {currentUser && currentUser.role === 'traveler' && (
               <button
                 id="nav-my-bookings"
@@ -177,7 +158,7 @@ export default function Navbar({ currentUser, onOpenAuth, onLogout, onNavigate, 
                     : 'text-slate-500 hover:text-slate-800'
                 }`}
               >
-                <span>আমার বুকিং</span>
+                <span>My Account</span>
                 {activePage === 'bookings' && (
                   <motion.span 
                     layoutId="activeNavLine" 
@@ -301,16 +282,6 @@ export default function Navbar({ currentUser, onOpenAuth, onLogout, onNavigate, 
           >
             Promotions
           </button>
-          <button
-            id="mobile-nav-register"
-            onClick={() => { onNavigate('register'); setIsOpen(false); }}
-            className={`block w-full text-left px-3 py-2 rounded-xl text-xs font-black uppercase tracking-wider ${
-              activePage === 'register' ? 'bg-emerald-50 text-emerald-600' : 'text-slate-600 hover:bg-slate-50'
-            }`}
-          >
-            Become a Partner
-          </button>
-
           {currentUser && currentUser.role === 'traveler' && (
             <button
               id="mobile-nav-bookings"
@@ -319,7 +290,7 @@ export default function Navbar({ currentUser, onOpenAuth, onLogout, onNavigate, 
                 activePage === 'bookings' ? 'bg-emerald-50 text-emerald-600' : 'text-slate-600 hover:bg-slate-50'
               }`}
             >
-              আমার বুকিং (Bookings)
+              My Account
             </button>
           )}
 
