@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { promotionsData, Promotion } from '../data/promotionsData';
 
@@ -7,7 +7,8 @@ interface ExclusiveOffersProps {
 }
 
 export default function ExclusiveOffers({ onNavigate }: ExclusiveOffersProps) {
-  const [activeDot, setActiveDot] = useState(2);
+  const [activeDot, setActiveDot] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
   const handleScroll = () => {
@@ -31,6 +32,29 @@ export default function ExclusiveOffers({ onNavigate }: ExclusiveOffersProps) {
     });
     setActiveDot(dotIndex);
   };
+
+  // Auto-sliding effect
+  useEffect(() => {
+    if (isPaused) return;
+
+    const interval = setInterval(() => {
+      if (!containerRef.current) return;
+      const { scrollLeft, scrollWidth, clientWidth } = containerRef.current;
+      const maxScroll = scrollWidth - clientWidth;
+      if (maxScroll <= 0) return;
+
+      let nextScroll = scrollLeft + clientWidth * 0.85;
+      if (nextScroll >= maxScroll - 10) {
+        nextScroll = 0; // Loop back to start
+      }
+      containerRef.current.scrollTo({
+        left: nextScroll,
+        behavior: 'smooth',
+      });
+    }, 3500);
+
+    return () => clearInterval(interval);
+  }, [isPaused]);
 
   return (
     <div className="w-full py-2 sm:py-3">
@@ -56,6 +80,8 @@ export default function ExclusiveOffers({ onNavigate }: ExclusiveOffersProps) {
         <div 
           ref={containerRef}
           onScroll={handleScroll}
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
           className="flex gap-5 overflow-x-auto pb-4 pt-2 px-1 snap-x snap-mandatory scrollbar-thin scrollbar-thumb-slate-200 scrollbar-track-transparent select-none"
           style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
         >
