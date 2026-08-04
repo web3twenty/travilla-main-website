@@ -320,59 +320,43 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   // URL Routing Sync & Dynamic SEO Metadata Management
-  useEffect(() => {
-    // 1. Initial URL load parsing
-    const path = window.location.pathname;
-    if (path.startsWith('/hotel/')) {
-      const hId = path.replace('/hotel/', '');
-      setSelectedHotelId(hId);
-    } else if (path.startsWith('/tour-operator/')) {
-      const opId = path.replace('/tour-operator/', '');
-      setSelectedTourOperatorId(opId);
-      setActivePage('tours');
-    } else if (path === '/explore') {
-      setActivePage('explore');
-    } else if (path === '/deals') {
-      setActivePage('deals');
-    } else if (path === '/tours') {
-      setActivePage('tours');
-    } else if (path === '/partner') {
-      setActivePage('register');
-    } else if (path === '/bookings') {
-      setActivePage('bookings');
-    } else if (path === '/blog') {
-      setActivePage('blog');
-    } else if (path === '/promotions') {
-      setActivePage('promotions');
+  const getRouteFromUrl = () => {
+    let route = window.location.hash.replace(/^#\/?/, '');
+    if (!route) {
+      route = window.location.pathname.replace(/^\//, '');
     }
+    return route ? `/${route}` : '/';
+  };
 
-    // Handle browser back/forward buttons
-    const handlePopState = () => {
-      const currentPath = window.location.pathname;
-      if (currentPath.startsWith('/hotel/')) {
-        setSelectedHotelId(currentPath.replace('/hotel/', ''));
-      } else if (currentPath.startsWith('/tour-operator/')) {
-        setSelectedTourOperatorId(currentPath.replace('/tour-operator/', ''));
+  useEffect(() => {
+    const parseCurrentRoute = () => {
+      const path = getRouteFromUrl();
+      if (path.startsWith('/hotel/')) {
+        const hId = path.replace('/hotel/', '');
+        setSelectedHotelId(hId);
+      } else if (path.startsWith('/tour-operator/')) {
+        const opId = path.replace('/tour-operator/', '');
+        setSelectedTourOperatorId(opId);
         setActivePage('tours');
-      } else if (currentPath === '/explore') {
+      } else if (path === '/explore') {
         setActivePage('explore');
         setSelectedHotelId(null);
-      } else if (currentPath === '/deals') {
+      } else if (path === '/deals') {
         setActivePage('deals');
         setSelectedHotelId(null);
-      } else if (currentPath === '/tours') {
+      } else if (path === '/tours') {
         setActivePage('tours');
         setSelectedTourOperatorId(null);
-      } else if (currentPath === '/partner') {
+      } else if (path === '/partner') {
         setActivePage('register');
         setSelectedHotelId(null);
-      } else if (currentPath === '/bookings') {
+      } else if (path === '/bookings') {
         setActivePage('bookings');
         setSelectedHotelId(null);
-      } else if (currentPath === '/blog') {
+      } else if (path === '/blog') {
         setActivePage('blog');
         setSelectedHotelId(null);
-      } else if (currentPath === '/promotions') {
+      } else if (path === '/promotions') {
         setActivePage('promotions');
         setSelectedHotelId(null);
       } else {
@@ -382,8 +366,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       }
     };
 
-    window.addEventListener('popstate', handlePopState);
-    return () => window.removeEventListener('popstate', handlePopState);
+    parseCurrentRoute();
+
+    window.addEventListener('popstate', parseCurrentRoute);
+    window.addEventListener('hashchange', parseCurrentRoute);
+    return () => {
+      window.removeEventListener('popstate', parseCurrentRoute);
+      window.removeEventListener('hashchange', parseCurrentRoute);
+    };
   }, []);
 
   // Update URL path and dynamic SEO Meta tags whenever navigation state changes
@@ -436,9 +426,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       description = 'Claim special seasonal travel discounts and hotel package coupons on Travila.';
     }
 
-    // Sync address bar
-    if (window.location.pathname !== targetPath) {
-      window.history.pushState(null, '', targetPath);
+    // Sync address bar using hash format so page refreshes never hit edge proxy 404s
+    const currentRoute = getRouteFromUrl();
+    if (currentRoute !== targetPath) {
+      window.history.pushState(null, '', `/#${targetPath}`);
     }
 
     // Update document title and SEO meta tags dynamically
