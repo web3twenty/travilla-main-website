@@ -474,12 +474,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const handleLoginSuccess = (user: User) => {
     setCurrentUser(user);
     localStorage.setItem('travila_user', JSON.stringify(user));
+    handleNavigate('bookings');
   };
 
   const handleLogout = () => {
     setCurrentUser(null);
     localStorage.removeItem('travila_user');
-    setActivePage('landing');
+    handleNavigate('landing');
   };
 
   const handleUpdateProfile = (updatedUser: User) => {
