@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
-import { Menu, X, User, LogOut, Shield } from 'lucide-react';
+import { Menu, X, User, LogOut, Shield, Building2, ExternalLink } from 'lucide-react';
 import { User as UserType } from '../types';
 
 interface NavbarProps {
@@ -171,7 +171,20 @@ export default function Navbar({ currentUser, onOpenAuth, onLogout, onNavigate, 
           </div>
 
           {/* User Section (Desktop) */}
-          <div className="hidden md:flex items-center gap-3">
+          <div className="hidden md:flex items-center gap-2.5">
+            <a
+              id="nav-hotel-login-btn"
+              href="https://hotel.travilla.app"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50/70 px-3.5 py-2 text-xs font-bold text-emerald-700 transition-all hover:bg-emerald-100 hover:border-emerald-300 cursor-pointer"
+              title="Hotel Owner Portal Login"
+            >
+              <Building2 className="h-3.5 w-3.5 text-emerald-600" />
+              <span>Hotel Login</span>
+              <ExternalLink className="h-3 w-3 opacity-60 ml-0.5" />
+            </a>
+
             {currentUser ? (
               <div className="flex items-center gap-3 rounded-full bg-slate-50 py-1.5 pr-2 pl-4 border border-slate-100">
                 <button 
@@ -294,7 +307,19 @@ export default function Navbar({ currentUser, onOpenAuth, onLogout, onNavigate, 
             </button>
           )}
 
-          <div className="border-t border-slate-100 pt-3">
+          <div className="border-t border-slate-100 pt-3 space-y-2">
+            <a
+              id="mobile-hotel-login-btn"
+              href="https://hotel.travilla.app"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex w-full items-center justify-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 py-2.5 text-xs font-bold text-emerald-800 transition-all hover:bg-emerald-100 cursor-pointer"
+            >
+              <Building2 className="h-4 w-4 text-emerald-600" />
+              <span>Hotel Owner Login</span>
+              <ExternalLink className="h-3.5 w-3.5 text-emerald-600 opacity-70" />
+            </a>
+
             {currentUser ? (
               <div className="space-y-2">
                 <div className="flex items-center gap-3 px-3 py-2">
